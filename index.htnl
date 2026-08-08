@@ -1,43 +1,170 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Security Alert</title>
-<style>
-body{background:#0a0a0a;color:#00ff00;font-family:Arial;text-align:center;padding:40px}
-.box{border:2px solid red;padding:20px;background:#110000;margin:auto;width:400px}
-input,button{padding:10px;margin:10px;width:80%;font-size:16px}
-button{background:red;color:white;border:none;cursor:pointer}
-#result{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise 😈</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 500px;
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: #1e1e1e;
+      box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      margin: 15px 0;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 10px;
+      background: #ff1744;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #loading {
+      display: none;
+    }
+
+    #prank {
+      display: none;
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="box" id="login">
-  <h1>⚠️ FACEBOOK SECURITY ALERT ⚠️</h1>
-  <p>Unusual login detected from Varanasi</p>
-  <input type="text" id="name" placeholder="Enter Your Name">
-  <input type="password" placeholder="Enter Password">
-  <button onclick="hack()">Verify Account</button>
-</div>
+  <div class="box">
 
-<div class="box" id="result">
-  <h1>SYSTEM BREACHED!</h1>
-  <p id="msg"></p>
-  <h2>PRANKED BY DIPAK 😂</h2>
-  <p>Tera account bilkul safe hai bhai. Dar gaya na?</p>
-</div>
+    <!-- First Screen -->
+    <div id="start">
+      <div class="emoji">😈</div>
 
-<script>
-function hack(){
-  let name = document.getElementById("name").value;
-  if(name==""){alert("Pehle naam likh bhai")}
-  else{
-    document.getElementById("login").style.display="none";
-    document.getElementById("result").style.display="block";
-    document.getElementById("msg").innerText = name + ", tumhara account hack ho chuka hai!";
-  }
-}
-</script>
+      <h1>Important Message!</h1>
+
+      <p>
+        Bhai, tere liye ek secret message hai 👀
+      </p>
+
+      <button onclick="startPrank()">
+        Open Message 🔓
+      </button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading">
+
+      <div class="emoji">🔍</div>
+
+      <h1>Checking...</h1>
+
+      <p id="status">
+        Preparing your surprise...
+      </p>
+
+    </div>
+
+    <!-- Prank Screen -->
+    <div id="prank">
+
+      <div class="emoji">😂</div>
+
+      <h1>PRANK HO GAYA!</h1>
+
+      <p>
+        Bhai tu sach me link khol diya! 🤣
+      </p>
+
+      <p>
+        Tera phone bilkul safe hai ❤️
+      </p>
+
+      <p>
+        Bas thoda sa bewakoof banaya gaya 😎😂
+      </p>
+
+      <button onclick="location.reload()">
+        Dobara Try Kar 😈
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function startPrank() {
+
+      document.getElementById("start").style.display = "none";
+      document.getElementById("loading").style.display = "block";
+
+      const status = document.getElementById("status");
+
+      setTimeout(function() {
+        status.innerHTML = "Scanning... 🔍";
+      }, 1000);
+
+      setTimeout(function() {
+        status.innerHTML = "Checking surprise... 👀";
+      }, 2200);
+
+      setTimeout(function() {
+        status.innerHTML = "Almost done... 😂";
+      }, 3400);
+
+      setTimeout(function() {
+
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("prank").style.display = "block";
+
+      }, 4500);
+    }
+
+  </script>
 
 </body>
 </html>
+```
