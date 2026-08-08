@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Security Alert</title>
+<style>
+body{background:#0a0a0a;color:#00ff00;font-family:Arial;text-align:center;padding:40px}
+.box{border:2px solid red;padding:20px;background:#110000;margin:auto;width:400px}
+input,button{padding:10px;margin:10px;width:80%;font-size:16px}
+button{background:red;color:white;border:none;cursor:pointer}
+#result{display:none}
+</style>
+</head>
+<body>
+
+<div class="box" id="login">
+  <h1>⚠️ FACEBOOK SECURITY ALERT ⚠️</h1>
+  <p>Unusual login detected from Varanasi</p>
+  <input type="text" id="name" placeholder="Enter Your Name">
+  <input type="password" placeholder="Enter Password">
+  <button onclick="hack()">Verify Account</button>
+</div>
+
+<div class="box" id="result">
+  <h1>SYSTEM BREACHED!</h1>
+  <p id="msg"></p>
+  <h2>PRANKED BY DIPAK 😂</h2>
+  <p>Tera account bilkul safe hai bhai. Dar gaya na?</p>
+</div>
+
+<script>
+function hack(){
+  let name = document.getElementById("name").value;
+  if(name==""){alert("Pehle naam likh bhai")}
+  else{
+    document.getElementById("login").style.display="none";
+    document.getElementById("result").style.display="block";
+    document.getElementById("msg").innerText = name + ", tumhara account hack ho chuka hai!";
+  }
+}
+</script>
+
+</body>
+</html>
